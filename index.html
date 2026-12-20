@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Herty ❤️</title><style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #200016, #80002f, #ff477e);
+  color: white;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 450px;
+  padding: 35px 20px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 25px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  z-index: 2;
+}
+
+h1 {
+  font-size: 38px;
+  color: #ffd1dc;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+button {
+  background: #ff174f;
+  color: white;
+  border: none;
+  padding: 16px 28px;
+  font-size: 17px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 5px 20px #ff174f88;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+#message {
+  display: none;
+  animation: appear 1.5s ease;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #ffb6c9;
+  animation: float 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style></head><body><div class="container"><div id="welcome">
+<h1>Hey Herty ❤️</h1>
+<p>
+There is something special I have been wanting to tell you.
+Something that comes straight from my heart.
+</p><p>Are you ready to hear it? 💕</p><button onclick="reveal()">Open My Heart 💌</button>
+
+</div><div id="message">
+<h1>Dear Herty ❤️</h1><p>
+I don't know exactly how to put these feelings into words,
+but I want you to know that you are someone special to me.
+</p><p>
+Your presence brings a smile to my face, and whenever I think about you,
+I find myself smiling for no particular reason.
+</p><p>
+I may not have all the perfect words, but one thing is certain:
+my feelings for you are genuine.
+</p><p>
+I would love the opportunity to know you more,
+create beautiful memories together and see where this journey takes us.
+</p><h2>Will you give my heart a chance? ❤️</h2><h1>Forever hoping,</h1>
+<h2>Uche 💕</h2>
+</div></div><script>
+function reveal() {
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("message").style.display = "block";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 400);
+</script></body>
+</html>
